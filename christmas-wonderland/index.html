@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Wonderland ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <div class="bokeh-container">
+    <div class="bokeh"></div>
+    <div class="bokeh"></div>
+    <div class="bokeh"></div>
+  </div>
+
+  <nav>
+    <div class="logo">✦ Noel Magic</div>
+    <div class="nav-links">
+      <a href="#tree-section">ต้นคริสต์มาส</a>
+      <a href="#card-section">สร้างการ์ดอวยพร</a>
+      <button id="music-toggle" class="music-btn" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+        <span id="music-label">เปิดเพลงคริสต์มาส</span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" style="margin-top: 0;">
+      <div class="badge">✨ Season's Greetings &amp; Warm Wishes ✨</div>
+      <h1>Merry Christmas</h1>
+      <p>
+        ขอให้ความอบอุ่น แสงไฟ และเสียงเพลงแห่งเทศกาลคริสต์มาสเติมเต็มหัวใจของคุณและคนที่คุณรักด้วยความสุขตลอดปีใหม่นี้
+      </p>
+
+      <div class="countdown-grid" id="countdown">
+        <div class="time-box"><span id="days">00</span><small>วัน</small></div>
+        <div class="time-box"><span id="hours">00</span><small>ชั่วโมง</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>นาที</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>วินาที</small></div>
+      </div>
+    </section>
+
+    <!-- Interactive Tree -->
+    <section id="tree-section">
+      <div class="section-title">
+        <h2>🎄 ต้นคริสต์มาสแห่งคำอวยพร</h2>
+        <p>ลองคลิกที่ลูกบอลประดับบนต้นไม้เพื่อเปิดอ่านคำอวยพรพิเศษ หรือเปลี่ยนสีไฟประดับได้ตามใจชอบ</p>
+      </div>
+
+      <div class="tree-showcase">
+        <div class="tree-stage" id="tree-stage">
+          <svg class="tree-svg" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+            <!-- Trunk -->
+            <rect x="132" y="295" width="36" height="45" rx="4" fill="#4a2c18" />
+            <!-- Tree Layers -->
+            <polygon points="150,35 75,135 225,135" fill="#134e35" />
+            <polygon points="150,95 55,215 245,215" fill="#0f422c" />
+            <polygon points="150,160 35,300 265,300" fill="#0b3624" />
+
+            <!-- Gold Garland -->
+            <path d="M105 115 Q150 140 195 115" stroke="#f3c65f" stroke-width="3" fill="none" stroke-dasharray="5,4" />
+            <path d="M80 190 Q150 225 220 190" stroke="#f3c65f" stroke-width="3" fill="none" stroke-dasharray="5,4" />
+            <path d="M60 270 Q150 310 240 270" stroke="#f3c65f" stroke-width="3" fill="none" stroke-dasharray="5,4" />
+
+            <!-- Top Star -->
+            <g class="star-top">
+              <polygon points="150,6 157,22 174,22 160,32 165,48 150,38 135,48 140,32 126,22 143,22" fill="#ffd700" />
+            </g>
+
+            <!-- Fairy Lights -->
+            <circle class="fairy-light" cx="130" cy="95" r="4" fill="#ffe7a3" />
+            <circle class="fairy-light" cx="172" cy="105" r="4" fill="#ff6b6b" />
+            <circle class="fairy-light" cx="110" cy="165" r="4" fill="#4ecdc4" />
+            <circle class="fairy-light" cx="152" cy="155" r="4" fill="#ffe7a3" />
+            <circle class="fairy-light" cx="192" cy="175" r="4" fill="#ff6b6b" />
+            <circle class="fairy-light" cx="85" cy="245" r="4" fill="#ffe7a3" />
+            <circle class="fairy-light" cx="130" cy="235" r="4" fill="#4ecdc4" />
+            <circle class="fairy-light" cx="175" cy="248" r="4" fill="#ff6b6b" />
+            <circle class="fairy-light" cx="215" cy="255" r="4" fill="#ffe7a3" />
+
+            <!-- Clickable Ornaments -->
+            <g class="ornament" onclick="revealWish(0)">
+              <circle cx="150" cy="82" r="11" fill="#c92a2a" stroke="#f3c65f" stroke-width="2" />
+              <text x="150" y="86" text-anchor="middle" fill="#fff" font-size="10">1</text>
+            </g>
+            <g class="ornament" onclick="revealWish(1)">
+              <circle cx="122" cy="130" r="11" fill="#e6a817" stroke="#fff" stroke-width="1.5" />
+              <text x="122" y="134" text-anchor="middle" fill="#071912" font-size="10" font-weight="bold">2</text>
+            </g>
+            <g class="ornament" onclick="revealWish(2)">
+              <circle cx="180" cy="142" r="11" fill="#c92a2a" stroke="#f3c65f" stroke-width="2" />
+              <text x="180" y="146" text-anchor="middle" fill="#fff" font-size="10">3</text>
+            </g>
+            <g class="ornament" onclick="revealWish(3)">
+              <circle cx="102" cy="205" r="12" fill="#2b8a3e" stroke="#f3c65f" stroke-width="2" />
+              <text x="102" y="209" text-anchor="middle" fill="#fff" font-size="10">4</text>
+            </g>
+            <g class="ornament" onclick="revealWish(4)">
+              <circle cx="155" cy="198" r="12" fill="#e6a817" stroke="#fff" stroke-width="1.5" />
+              <text x="155" y="202" text-anchor="middle" fill="#071912" font-size="10" font-weight="bold">5</text>
+            </g>
+            <g class="ornament" onclick="revealWish(5)">
+              <circle cx="202" cy="215" r="12" fill="#c92a2a" stroke="#f3c65f" stroke-width="2" />
+              <text x="202" y="219" text-anchor="middle" fill="#fff" font-size="10">6</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tree-controls">
+          <div>
+            <h3 style="color: var(--gold); margin-bottom: 0.4rem;">ควบคุมแสงไฟประดับ</h3>
+            <p style="font-size: 0.9rem; color: #cbbba0; margin-bottom: 0.9rem;">ปรับบรรยากาศแสงไฟบนต้นคริสต์มาส</p>
+            <div class="control-group">
+              <button class="btn active" id="btn-lights-on" onclick="setLights(true)">✨ เปิดไฟประดับ</button>
+              <button class="btn" id="btn-lights-off" onclick="setLights(false)">🌙 ปิดไฟ</button>
+              <button class="btn" onclick="cycleLightColors()">🎨 เปลี่ยนโทนสีไฟ</button>
+            </div>
+          </div>
+
+          <div class="wish-popup" id="wish-box">
+            <h4>🎁 คลิกที่ลูกบอลหมายเลข 1 - 6 บนต้นไม้</h4>
+            <p>แต่ละลูกบอลซ่อนคำอวยพรและความปรารถนาดีสำหรับเทศกาลแห่งความสุขนี้ไว้ ลองกดเปิดดูสิ!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Greeting Card Generator -->
+    <section id="card-section">
+      <div class="section-title">
+        <h2>💌 สร้างการ์ดอวยพรคริสต์มาส</h2>
+        <p>ออกแบบการ์ดอวยพรพร้อมข้อความสุดประทับใจ เพื่อส่งต่อให้คนพิเศษของคุณ</p>
+      </div>
+
+      <div class="card-studio">
+        <div class="studio-form">
+          <div class="form-group">
+            <label for="recipient">ถึง (ชื่อผู้รับ)</label>
+            <input type="text" id="recipient" placeholder="เช่น คุณแม่, เพื่อนรัก, หรือชื่อคนพิเศษ" oninput="updateCard()" />
+          </div>
+
+          <div class="form-group">
+            <label for="sender">จาก (ชื่อผู้ส่ง)</label>
+            <input type="text" id="sender" placeholder="ชื่อของคุณ" oninput="updateCard()" />
+          </div>
+
+          <div class="form-group">
+            <label for="card-theme">สไตล์สีการ์ด</label>
+            <select id="card-theme" onchange="updateCardTheme()">
+              <option value="theme-royal">Crimson Gold (แดงเบอร์กันดี - ทอง)</option>
+              <option value="theme-forest">Emerald Pine (เขียวสน - ทอง)</option>
+              <option value="theme-midnight">Silent Night (น้ำเงินยามค่ำคืน - ทอง)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="wish-text">ข้อความอวยพร</label>
+            <textarea id="wish-text" rows="3" oninput="updateCard()">ขอให้คริสต์มาสนี้เต็มไปด้วยรอยยิ้ม เสียงหัวเราะ และความอบอุ่นในหัวใจ ขอให้ทุกความฝันของคุณเป็นจริงในปีใหม่ที่กำลังจะมาถึง</textarea>
+          </div>
+
+          <div class="control-group">
+            <button class="btn" type="button" onclick="randomQuote()">🎲 สุ่มคำอวยพร</button>
+            <button class="btn active" type="button" onclick="copyGreeting()">📋 คัดลอกคำอวยพร</button>
+          </div>
+        </div>
+
+        <div class="card-preview theme-royal" id="card-preview">
+          <div>
+            <div class="card-ornament-top">🎄✨🎁</div>
+            <h3>Merry Christmas</h3>
+            <div class="card-to" id="preview-to">ถึง คนพิเศษ</div>
+          </div>
+
+          <p class="card-message" id="preview-message">
+            "ขอให้คริสต์มาสนี้เต็มไปด้วยรอยยิ้ม เสียงหัวเราะ และความอบอุ่นในหัวใจ ขอให้ทุกความฝันของคุณเป็นจริงในปีใหม่ที่กำลังจะมาถึง"
+          </p>
+
+          <div class="card-from" id="preview-from">ด้วยรักและปรารถนาดี</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Crafted with Holiday Spirit ❄️ Merry Christmas &amp; Happy New Year
+  </footer>
+
+  <div class="toast" id="toast">คัดลอกข้อความอวยพรเรียบร้อยแล้ว!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
